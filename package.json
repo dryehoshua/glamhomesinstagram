@@ -1,0 +1,22 @@
+{
+  "name": "glam-homes-instagram",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "instagram:start": "node --env-file=.env instagram-server.mjs",
+    "instagram:status": "node instagram-admin.mjs status",
+    "instagram:pause": "node instagram-admin.mjs pause",
+    "instagram:resume": "node instagram-admin.mjs resume",
+    "test": "node --test tests/*.test.mjs",
+    "guesty:check": "node --env-file=.env guesty.mjs check",
+    "guesty:sync": "node --env-file=.env guesty.mjs sync"
+  },
+  "keywords": [],
+  "author": "",
+  "dependencies": {
+    "@guestyorg/sdk": "0.2.0-alpha.5",
+    "@modelcontextprotocol/sdk": "1.26.0"
+  }
+}

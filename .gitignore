@@ -1,0 +1,22 @@
+.env
+.env.*
+!.env.example
+.DS_Store
+node_modules/
+logs/
+.cache/
+data/
+reference/
+.codex/
+output/
+assets/
+*.sqlite
+*.sqlite-*
+*.db
+*.pem
+*.key
+*.log
+# Operational notes can contain customer identities and infrastructure details.
+Main knowledge/Technical knowledge/*
+!Main knowledge/Technical knowledge/33-guesty-api-update-audit-2026-12-02.md
+!Main knowledge/Technical knowledge/templates/

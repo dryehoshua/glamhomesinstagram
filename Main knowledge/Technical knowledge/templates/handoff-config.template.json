@@ -1,0 +1,18 @@
+{
+  "mode": "demo",
+  "demoAccount": "tester.aipeople",
+  "emailTo": "",
+  "emailFrom": "",
+  "hours": {
+    "es": "",
+    "en": ""
+  },
+  "timeZone": "",
+  "webhookUrl": "",
+  "sms": {
+    "enabled": false,
+    "to": "",
+    "recipients": [],
+    "testLabel": false
+  }
+}

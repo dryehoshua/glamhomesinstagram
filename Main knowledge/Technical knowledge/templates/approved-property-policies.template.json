@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "listingId": "693718a50a69760015bee6ba",
+      "approved": false,
+      "approvedBy": "",
+      "approvedAt": null,
+      "source": "",
+      "facts": {
+        "parkingMaxCars": null,
+        "outdoorSpeakersAllowed": null,
+        "quietHours": null
+      }
+    }
+  ]
+}

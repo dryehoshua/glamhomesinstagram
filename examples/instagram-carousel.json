@@ -1,0 +1,51 @@
+{
+  "recipient": {
+    "id": "REPLACE_WITH_INSTAGRAM_SCOPED_RECIPIENT_ID"
+  },
+  "message": {
+    "attachment": {
+      "type": "template",
+      "payload": {
+        "template_type": "generic",
+        "elements": [
+          {
+            "title": "Villa Indigo | Heated Pool • Pickleball",
+            "image_url": "https://assets.guesty.com/image/upload/v1781046081/production/602d5790a06ff7002f994888/m8cdelxpflf8dq0zudau.jpg",
+            "subtitle": "4 bedrooms · Miami · Dec 10–18 · 9 guests",
+            "buttons": [
+              {
+                "type": "web_url",
+                "url": "https://theglamhomes.guestybookings.com/en/properties/695fd09d1d66b80031baa14e?checkIn=2026-12-10&checkOut=2026-12-18&minOccupancy=9",
+                "title": "View stay"
+              }
+            ]
+          },
+          {
+            "title": "Villa Lumi | Pool • Jacuzzi • Spacious Terrace • Fire Pit",
+            "image_url": "https://assets.guesty.com/image/upload/v1784833387/production/602d5790a06ff7002f994888/vqxqupq49krrl08ubqjn.jpg",
+            "subtitle": "4 bedrooms · Miami · Dec 10–18 · 9 guests",
+            "buttons": [
+              {
+                "type": "web_url",
+                "url": "https://theglamhomes.guestybookings.com/en/properties/612d82050bda37002e973e9e?checkIn=2026-12-10&checkOut=2026-12-18&minOccupancy=9",
+                "title": "View stay"
+              }
+            ]
+          },
+          {
+            "title": "Moroccan Style Villa · Pool & Cabana | BKB Court",
+            "image_url": "https://assets.guesty.com/image/upload/v1775078007/production/602d5790a06ff7002f994888/tswysltxcl2t8rzlbqpi.jpg",
+            "subtitle": "4 bedrooms · Miami · Dec 10–18 · 9 guests",
+            "buttons": [
+              {
+                "type": "web_url",
+                "url": "https://theglamhomes.guestybookings.com/en/properties/631cce7992d5e30035582e8e?checkIn=2026-12-10&checkOut=2026-12-18&minOccupancy=9",
+                "title": "View stay"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}
