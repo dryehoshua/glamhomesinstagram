@@ -47,3 +47,8 @@ test('contact pair is remembered outside collection and only immediate template 
 test('welcome is warm with a single discreet emoji and still identifies the virtual concierge',()=>{
  for(const lang of ['en','es']){const t=welcome(lang).text;assert.equal((t.match(/🏡/gu)||[]).length,1);assert.match(t,/virtual/);}
 });
+test('returning guest with an unresolved human request keeps escalation and known contact',async()=>{
+ const context={language:'es',lastInboundAt:Date.now()-3600000,contact:{name:'Ana López',phone:'+525555550147'},serviceRecovery:{stage:'assisting',humanRequests:1,attempts:1}};
+ const r=await generateReply({event:{text:'Quiero comunicarme con un agente',at:Date.now()},context,history:[{role:'user',content:'Quiero comunicarme con un agente'}],core:{definitions:[]},fetchImpl:()=>assert.fail('Returning escalation must be deterministic')});
+ assert.equal(r.escalation,true);assert.deepEqual(r.callback,context.contact);
+});

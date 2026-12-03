@@ -6,6 +6,8 @@ La frase «Quiero comunicarme con un agente» no coincidía con el detector de a
 
 La primera petición permite una sola respuesta útil; la segunda registra la solicitud y genera una alerta SMS para cada destinatario configurado. Después se solicitan únicamente los datos de contacto faltantes. Al recibir nombre y teléfono se envía una actualización vinculada a la misma solicitud. No se exigen detalles comerciales de eventos antes de registrar el escalamiento.
 
+Una pausa de la conversación no borra solicitudes humanas pendientes.
+
 Los datos compartidos como «Nombre, +código de país teléfono» se conservan también fuera de la etapa de captura. La tarjeta automática que Meta puede emitir inmediatamente después no genera una pregunta sobre imágenes, incluso si el flujo ya regresó a idle durante pruebas.
 
 ## Canales del huésped y del equipo
@@ -23,7 +25,7 @@ Se conserva usted en español y la identidad de concierge virtual. Se permite un
 
 ## Validación
 
-145 pruebas automatizadas aprobadas. La regresión reproduce dos peticiones idénticas de agente, captura de contacto, alerta a dos destinatarios, actualización de contacto y supresión de la tarjeta automática. También verifica deduplicación y bloqueo de teléfonos/enlaces externos.
+146 pruebas automatizadas aprobadas. La regresión reproduce dos peticiones idénticas de agente, captura de contacto, alerta a dos destinatarios, actualización de contacto y supresión de la tarjeta automática. También verifica deduplicación y bloqueo de teléfonos/enlaces externos.
 
 Prueba técnica autorizada por el propietario: Twilio confirmó delivered para ambos destinatarios. Se usó una cola de verificación separada y persistente para no alterar el historial de un huésped ni reenviar eventos anteriores. No se enviaron mensajes de prueba a Instagram.
 
