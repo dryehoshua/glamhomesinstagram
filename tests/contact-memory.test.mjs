@@ -35,7 +35,7 @@ test('collected name/phone survive a later visit and personalize the menu',async
  const r=await generateReply({event:{text:'Ana López +52 55 5555 0147',at:Date.now()},context:{language:'es',serviceRecovery:{stage:'collecting',attempts:2}},core:{definitions:[]},fetchImpl:()=>assert.fail('Collection is local')});
  assert.deepEqual(r.context.contact,{name:'Ana López',phone:'+525555550147'});
  const hello=await generateReply({event:{text:'Hola',at:Date.now()+3600000},context:{...r.context,serviceRecovery:{stage:'idle'}},history:r.history,core:{definitions:[]},fetchImpl:()=>assert.fail('Menu is local')});
- assert.match(hello.output[0].text,/Glam Homes, Ana/);assert.deepEqual(hello.context.contact,r.context.contact);
+ assert.match(hello.output[0].text,/de vuelta, Ana.*Glam Homes/);assert.deepEqual(hello.context.contact,r.context.contact);
 });
 
 test('Instagram profile lookup returns only a validated handle and degrades gracefully',async()=>{

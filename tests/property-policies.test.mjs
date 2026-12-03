@@ -5,11 +5,11 @@ const approved=(listingId,facts)=>({listingId,facts,approved:true,approvedBy:'Te
 test('public no-parties is known while cars music and quiet hours stay unknown',()=>{
  const p=propertyPolicies(row,{version:1,entries:[]});assert.equal(p.facts.partiesAllowed,false);assert.equal(p.facts.parkingMaxCars,null);assert.equal(p.facts.outdoorSpeakersAllowed,null);assert.equal(p.facts.quietHours,null);assert.match(p.publicNotes,/48 hours/);
 });
-test('approved rules override public text, remain scoped per villa and pending values never activate',()=>{
+test('approved rules remain scoped; the newer company no-party rule overrides old exceptions',()=>{
  const data=validatePolicies({version:1,entries:[approved('global',{partiesAllowed:false,quietHours:{start:'22:00',end:'08:00'}}),approved(id,{parkingMaxCars:4,outdoorSpeakersAllowed:false,quietHours:null}),{listingId:other,approved:false,facts:{parkingMaxCars:9}}]});
  const a=propertyPolicies(row,data);assert.equal(a.facts.parkingMaxCars,4);assert.equal(a.facts.outdoorSpeakersAllowed,false);assert.equal(a.facts.quietHours,null);
  assert.equal(propertyPolicies({...row,listing_id:other},data).facts.parkingMaxCars,null);
- assert.equal(propertyPolicies(row,validatePolicies({version:1,entries:[approved(id,{partiesAllowed:true})]})).facts.partiesAllowed,true);
+ assert.equal(propertyPolicies(row,validatePolicies({version:1,entries:[approved(id,{partiesAllowed:true})]})).facts.partiesAllowed,false);
 });
 test('policy importer rejects untraceable approvals invalid facts duplicate properties and malformed hours',()=>{
  for(const entry of [{...approved(id,{parkingMaxCars:4}),source:''},approved(id,{parkingMaxCars:2.5}),approved(id,{outdoorSpeakersAllowed:'yes'}),approved(id,{quietHours:{start:'25:00',end:'08:00'}})])assert.throws(()=>validatePolicies({version:1,entries:[entry]}));

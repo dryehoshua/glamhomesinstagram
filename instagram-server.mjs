@@ -11,6 +11,7 @@ import {webhookServer} from './lib/webhook.mjs';
 import {Catalog} from './lib/catalog.mjs';
 import {GuestyClient} from './lib/guesty.mjs';
 import {protectGuestContact} from './lib/guest-contact-policy.mjs';
+import {applyBrandVoice} from './lib/brand-voice.mjs';
 import {ConciergeTools} from './lib/concierge-tools.mjs';
 import {generateReply} from './lib/respond.mjs';
 import {PhotoLibrary} from './lib/photo-library.mjs';
@@ -76,11 +77,11 @@ async function processEvent(event) {
       }
       if(generated.callback){
         handoffs.create(event,'callback_requested',generated.callback,{parentId:generated.context.serviceRecovery.requestId,summary:handoffSummary(generated.context,generated.history)});if(enabled&&!await paused())await handoffs.notify(event.id);
-        const reply=handoffs.reply(event.id,generated.context.language);generated.output=[{text:reply}];generated.history.at(-1).content=reply;
+        const reply=(generated.supportIntro||'')+handoffs.reply(event.id,generated.context.language);generated.output=[{text:reply}];generated.history.at(-1).content=reply;
         generated.context.serviceRecovery=!handoffs.shouldPause(event.id)?{attempts:0,stage:'idle',lastHandoffRequestId:event.id}:{attempts:2,stage:'requested',requestId:event.id};
       }
       if(progress)await progress;
-      const protectedOutput=protectGuestContact(generated.output,generated.context.language);
+      const protectedOutput=applyBrandVoice(protectGuestContact(structuredClone(generated.output),generated.context.language),generated.context.language);
       if(JSON.stringify(protectedOutput)!==JSON.stringify(generated.output)){
         generated.output=protectedOutput;generated.history.at(-1).content=protectedOutput.filter(m=>m.text).map(m=>m.text).join('\n');
       }

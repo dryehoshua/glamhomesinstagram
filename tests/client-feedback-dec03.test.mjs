@@ -45,7 +45,7 @@ test('contact pair is remembered outside collection and only immediate template 
  const c=await generateReply({event:{text:'',media:'["template"]',at:10404},context:r.context,history:r.history,core:{definitions:[]},fetchImpl:()=>assert.fail('Contact companion')});assert.deepEqual(c.output,[]);
 });
 test('welcome is warm with a single discreet emoji and still identifies the virtual concierge',()=>{
- for(const lang of ['en','es']){const t=welcome(lang).text;assert.equal((t.match(/🏡/gu)||[]).length,1);assert.match(t,/virtual/);}
+ for(const lang of ['en','es']){const t=welcome(lang).text;assert.equal((t.match(/😊/gu)||[]).length,1);assert.match(t,/virtual/);}
 });
 test('returning guest with an unresolved human request keeps escalation and known contact',async()=>{
  const context={language:'es',lastInboundAt:Date.now()-3600000,contact:{name:'Ana López',phone:'+525555550147'},serviceRecovery:{stage:'assisting',humanRequests:1,attempts:1}};

@@ -44,7 +44,7 @@ test('returning greeting restores bilingual menu immediately and retains selecte
   const history=[{role:'user',content:'I like Moroccan'},{role:'assistant',content:'What dates work for you?'}];
   const context={language:'en',selected:{listingId:id(0),title:'Moroccan'},lastInboundAt:1000};
   const r=await generateReply({event:{text:'¡Hola!',at:2000},history,context,core,fetchImpl:()=>assert.fail('Greeting must not call model')});
-  assert.equal(messageLanguage('¿Puedo entrar más temprano?','en'),'es');assert.match(r.output[0].text,/de nuevo/);assert.ok(!r.output[0].text.includes('Hello'));assert.equal(r.output[0].quick_replies.length,8);assert.equal(r.context.selected.listingId,id(0));assert.equal(r.context.lastInboundAt,2000);assert.deepEqual(r.history.slice(0,2),history);assert.equal(context.lastInboundAt,1000);
+  assert.equal(messageLanguage('¿Puedo entrar más temprano?','en'),'es');assert.match(r.output[0].text,/de vuelta/);assert.ok(!r.output[0].text.includes('Hello'));assert.equal(r.output[0].quick_replies.length,8);assert.equal(r.context.selected.listingId,id(0));assert.equal(r.context.lastInboundAt,2000);assert.deepEqual(r.history.slice(0,2),history);assert.equal(context.lastInboundAt,1000);
  }finally{c.close();}
 });
 test('idle return answers the direct question first and restores options; active follow-up does not repeat menu',async()=>{
@@ -53,7 +53,7 @@ test('idle return answers the direct question first and restores options; active
  try{
   for(const [at,expected]of [[1000+30*60*1000,8],[1000+29*60*1000,0]]){
    const r=await generateReply({event:{text:'What time is check-in?',at},history,context:{lastInboundAt:1000},core,apiKey:'test',fetchImpl});
-   assert.match(r.output[0].text,/4 p.m./);assert.equal(r.output[0].quick_replies?.length||0,expected);assert.deepEqual(r.history.slice(0,2),history);
+   assert.match(r.output[0].text,/4 pm/);assert.equal(r.output[0].quick_replies?.length||0,expected);assert.deepEqual(r.history.slice(0,2),history);
   }
  }finally{c.close();}
 });

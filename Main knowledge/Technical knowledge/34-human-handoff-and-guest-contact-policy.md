@@ -21,7 +21,7 @@ Los datos compartidos como «Nombre, +código de país teléfono» se conservan 
 
 ## Tono
 
-Se conserva usted en español y la identidad de concierge virtual. Se permite un emoji discreto ocasional en bienvenida o descubrimiento de villas. No se usa en reglas, quejas, pagos ni escalamiento. No se prometen excepciones a las reglas para eventos.
+Nota histórica: el tono de este despliegue usaba usted. La guía posterior de Naomi (documento 35) lo sustituye por tú. Se conserva y la identidad de concierge virtual. Se permite un emoji discreto ocasional en bienvenida o descubrimiento de villas. No se usa en reglas, quejas, pagos ni escalamiento. No se prometen excepciones a las reglas para eventos.
 
 ## Validación
 
