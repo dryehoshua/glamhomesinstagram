@@ -2,7 +2,7 @@
 
 Concierge para Instagram con OpenAI Responses API, catálogo SQLite y Guesty Open API. Recibe webhooks oficiales de Meta y responde sin Codex ni automatización del navegador.
 
-## Estado de esta publicación — 2 de diciembre de 2026
+## Estado de esta publicación — 3 de diciembre de 2026
 
 - Menú de respuestas rápidas, carruseles de hasta cinco recomendaciones iniciales y continuidad de búsquedas.
 - Catálogo limitado a villas publicadas en el booking website, disponibilidad, fechas alternativas y cotizaciones.
@@ -48,5 +48,6 @@ Las bases SQLite, tokens, configuraciones reales de alertas, logs, medios y resp
 - [Arquitectura y operación](docs/architecture.md)
 - [Conocimiento público de Glam Homes](Main%20knowledge/Glam%20homes%20public%20knowledge.md)
 - [Auditoría de actualización Guesty Open API](Main%20knowledge/Technical%20knowledge/33-guesty-api-update-audit-2026-12-02.md)
+- [Atención humana, SMS y canales de contacto](Main%20knowledge/Technical%20knowledge/34-human-handoff-and-guest-contact-policy.md)
 
 Las cotizaciones usan POST /quotes; el aviso de retiro de reservation.money no equivale a retirar el esquema de cotizaciones. La integración no cobra tarjetas ni crea reservas automáticamente. El huésped completa la reserva mediante el enlace al booking website.

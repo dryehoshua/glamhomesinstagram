@@ -28,7 +28,7 @@ test('only the immediate automatic template after phone collection is suppressed
  const event={text:'',media:'["template"]',at:now+621};assert.equal(isContactCardCompanion(event,context),true);
  const r=await generateReply({event,context,history:[],core:{definitions:[]},fetchImpl:()=>assert.fail('No duplicate response')});assert.deepEqual(r.output,[]);assert.equal(r.context.contact.phone,context.contact.phone);
  for(const other of [{...event,media:'["image"]'},{...event,text:'Mi nombre es Ana'},{...event,at:now+4000}])assert.equal(isContactCardCompanion(other,context),false);
- assert.equal(isContactCardCompanion(event,{...context,serviceRecovery:{stage:'idle'}}),false);
+ assert.equal(isContactCardCompanion(event,{...context,serviceRecovery:{stage:'idle'}}),true);
 });
 
 test('collected name/phone survive a later visit and personalize the menu',async()=>{

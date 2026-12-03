@@ -10,6 +10,7 @@ import {InstagramClient,rejectedRateLimit} from './lib/instagram.mjs';
 import {webhookServer} from './lib/webhook.mjs';
 import {Catalog} from './lib/catalog.mjs';
 import {GuestyClient} from './lib/guesty.mjs';
+import {protectGuestContact} from './lib/guest-contact-policy.mjs';
 import {ConciergeTools} from './lib/concierge-tools.mjs';
 import {generateReply} from './lib/respond.mjs';
 import {PhotoLibrary} from './lib/photo-library.mjs';
@@ -79,6 +80,10 @@ async function processEvent(event) {
         generated.context.serviceRecovery=!handoffs.shouldPause(event.id)?{attempts:0,stage:'idle',lastHandoffRequestId:event.id}:{attempts:2,stage:'requested',requestId:event.id};
       }
       if(progress)await progress;
+      const protectedOutput=protectGuestContact(generated.output,generated.context.language);
+      if(JSON.stringify(protectedOutput)!==JSON.stringify(generated.output)){
+        generated.output=protectedOutput;generated.history.at(-1).content=protectedOutput.filter(m=>m.text).map(m=>m.text).join('\n');
+      }
       if(inbox.db.prepare('SELECT state FROM events WHERE id=?').get(event.id).state!=='generating')return;
       event.output=JSON.stringify(generated.output);event.history=JSON.stringify(generated.history);event.context=JSON.stringify(generated.context);
       inbox.update(event.id,{state:'ready',output:event.output,history:event.history,context:event.context,usage:JSON.stringify(generated.usage),error:null});

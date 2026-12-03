@@ -19,4 +19,5 @@ assets/
 # Operational notes can contain customer identities and infrastructure details.
 Main knowledge/Technical knowledge/*
 !Main knowledge/Technical knowledge/33-guesty-api-update-audit-2026-12-02.md
+!Main knowledge/Technical knowledge/34-human-handoff-and-guest-contact-policy.md
 !Main knowledge/Technical knowledge/templates/

@@ -69,8 +69,6 @@ No prometer atención 24/7 ni un plazo de respuesta sin el horario autorizado de
 | Canal | Información publicada |
 | --- | --- |
 | Web | https://theglamhomes.com/ |
-| Teléfono | +1 305-570-9840 |
-| WhatsApp enlazado por el sitio | https://wa.me/13055709840 |
 | Correo en Contact e inicio en inglés | reservations@theglamhomes.com |
 | Dirección de contacto | 14040 N Miami Ave, Miami, FL 33168, USA |
 | Instagram enlazado por el sitio | https://instagram.com/theglamhomes/ |
@@ -114,4 +112,9 @@ Esta es una síntesis editorial con fuentes, no una copia íntegra del sitio ni 
 
 ## Actualización operativa: 10 noviembre 2026
 
-El booking engine mostró 43 anuncios publicados en la auditoría de esa fecha. Es un conteo fechado, no una garantía permanente ni una deduplicación física. Para el conteo actual usar catalog_summary; no reemplazarlo por las cifras de marketing 39/60. Contacto mostrado en el booking engine: reservations@theglamhomes.com y +1 305 570 9840.
+El booking engine mostró 43 anuncios publicados en la auditoría de esa fecha. Es un conteo fechado, no una garantía permanente ni una deduplicación física. Para el conteo actual usar catalog_summary; no reemplazarlo por las cifras de marketing 39/60. Contacto mostrado en el booking engine: reservations@theglamhomes.com.
+
+
+## Atención humana — corrección operativa del 3 de diciembre de 2026
+
+La atención humana se coordina desde este chat mediante solicitud de llamada. No indicar teléfonos externos, WhatsApp ni llamar directamente a ningún integrante del equipo; esta regla prevalece sobre los contactos históricos del sitio y del historial. El sistema envía la alerta interna y solicita solo nombre y teléfono con clave de país que todavía falten. No prometer recepción ni hora de llamada sin confirmación. El tono es respetuoso y cálido; se admite ocasionalmente un emoji discreto en saludos o inspiración, sin usarlo en quejas o escalamiento.
